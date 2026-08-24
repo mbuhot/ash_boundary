@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Trackball">
+  <style>
+    @media (max-width: 220px) {
+      [stroke] { stroke-width: 3.5 }
+    }
+    @media (max-width: 120px) {
+      [stroke] { stroke-width: 7 }
+      .fine { display: none }
+    }
+  </style>
+  <rect width="320" height="240" fill="#eef1f5"/>
+  <g transform="translate(160 120) scale(1.129) translate(-160 -140)">
+    <path d="M112 78h96a24 24 0 0 1 24 24v56a44 44 0 0 1-44 44h-56a44 44 0 0 1-44-44v-56a24 24 0 0 1 24-24z" fill="#fff" stroke="#16202b" stroke-width="2.5"/>
+    <path d="M160 78v34" stroke="#16202b" stroke-width="2.5"/>
+    <path class="fine" d="M88 118h144" stroke="#16202b" stroke-width="2.5" opacity="0.5"/>
+    <circle cx="126" cy="150" r="18" fill="#e6edf5" stroke="#16202b" stroke-width="2.5"/>
+  </g>
+</svg>

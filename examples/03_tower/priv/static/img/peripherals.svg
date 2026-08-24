@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Keyboard">
+  <style>
+    @media (max-width: 220px) {
+      [stroke] { stroke-width: 3.5 }
+    }
+    @media (max-width: 120px) {
+      [stroke] { stroke-width: 7 }
+      .fine { display: none }
+    }
+  </style>
+  <rect width="320" height="240" fill="#eef1f5"/>
+  <g transform="translate(160 120) scale(0.8852) translate(-160 -106)">
+    <rect x="38" y="86" width="244" height="92" rx="10" fill="#fff" stroke="#16202b" stroke-width="2.5"/>
+    <rect x="38" y="86" width="244" height="14" rx="10" fill="#e6edf5"/>
+    <g class="fine" fill="none" stroke="#16202b" stroke-width="2.5" stroke-linecap="round" opacity="0.5">
+      <path d="M54 116h18M82 116h18M110 116h18M138 116h18M166 116h18M194 116h18M222 116h18M250 116h14"/>
+      <path d="M58 138h18M86 138h18M114 138h18M142 138h18M170 138h18M198 138h18M226 138h34"/>
+    </g>
+    <path d="M62 160h40M112 160h96M218 160h40" fill="none" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M160 86c0-16 -14-18 -14-30 0-8 8-12 16-12" fill="none" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="160" y="34" width="28" height="20" rx="6" fill="#fff" stroke="#16202b" stroke-width="2.5"/>
+  </g>
+</svg>

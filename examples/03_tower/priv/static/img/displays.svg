@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Monitor">
+  <style>
+    @media (max-width: 220px) {
+      [stroke] { stroke-width: 3.5 }
+    }
+    @media (max-width: 120px) {
+      [stroke] { stroke-width: 7 }
+      .fine { display: none }
+    }
+  </style>
+  <rect width="320" height="240" fill="#eef1f5"/>
+  <g transform="translate(160 120) scale(0.8537) translate(-160 -130)">
+    <rect x="40" y="48" width="240" height="140" rx="8" fill="#fff" stroke="#16202b" stroke-width="2.5"/>
+    <rect class="fine" x="54" y="62" width="212" height="104" rx="3" fill="#e6edf5" stroke="#16202b" stroke-width="2.5" opacity="0.75"/>
+    <path d="M136 188h48l8 24h-64z" fill="#fff" stroke="#16202b" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M104 212h112" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

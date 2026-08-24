@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Monitor light bar">
+  <style>
+    @media (max-width: 220px) {
+      [stroke] { stroke-width: 3.5 }
+    }
+    @media (max-width: 120px) {
+      [stroke] { stroke-width: 7 }
+      .fine { display: none }
+    }
+  </style>
+  <rect width="320" height="240" fill="#eef1f5"/>
+  <g transform="translate(160 120) scale(1.102) translate(-160 -128)">
+    <rect x="62" y="72" width="196" height="18" rx="9" fill="#fff" stroke="#16202b" stroke-width="2.5"/>
+    <path d="M112 90v18h96V90" fill="none" stroke="#16202b" stroke-width="2.5"/>
+    <rect x="82" y="108" width="156" height="76" rx="4" fill="#fff" stroke="#16202b" stroke-width="2.5"/>
+    <rect class="fine" x="94" y="120" width="132" height="52" rx="3" fill="#e6edf5" stroke="#16202b" stroke-width="2.5" opacity="0.75"/>
+    <g class="fine" stroke="#16202b" stroke-width="2.5" stroke-linecap="round" opacity="0.5">
+      <path d="M140 94l-6 11M160 95v11M180 94l6 11"/>
+    </g>
+  </g>
+</svg>

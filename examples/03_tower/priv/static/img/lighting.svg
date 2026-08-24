@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Desk lamp">
+  <style>
+    @media (max-width: 220px) {
+      [stroke] { stroke-width: 3.5 }
+    }
+    @media (max-width: 120px) {
+      [stroke] { stroke-width: 7 }
+      .fine { display: none }
+    }
+  </style>
+  <rect width="320" height="240" fill="#eef1f5"/>
+  <g transform="translate(160 120) scale(0.8917) translate(-174 -134.5)">
+    <path d="M104 206h80" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M144 206C144 140 150 84 196 74" fill="none" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="144" cy="206" r="7" fill="#fff" stroke="#16202b" stroke-width="2.5"/>
+    <path d="M172 56h56l16 44h-88z" fill="#fff" stroke="#16202b" stroke-width="2.5" stroke-linejoin="round"/>
+    <g class="fine" stroke="#16202b" stroke-width="2.5" stroke-linecap="round" opacity="0.5">
+      <path d="M176 118l-8 16M200 120v18M224 118l8 16"/>
+    </g>
+  </g>
+</svg>

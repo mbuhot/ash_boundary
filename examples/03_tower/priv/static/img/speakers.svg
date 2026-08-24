@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Studio monitors">
+  <style>
+    @media (max-width: 220px) {
+      [stroke] { stroke-width: 3.5 }
+    }
+    @media (max-width: 120px) {
+      [stroke] { stroke-width: 7 }
+      .fine { display: none }
+    }
+  </style>
+  <rect width="320" height="240" fill="#eef1f5"/>
+  <g transform="translate(160 120) scale(1) translate(-160 -120)">
+    <rect x="52" y="56" width="86" height="128" rx="6" fill="#fff" stroke="#16202b" stroke-width="2.5"/>
+    <rect x="182" y="56" width="86" height="128" rx="6" fill="#fff" stroke="#16202b" stroke-width="2.5"/>
+    <circle cx="95" cy="132" r="26" fill="#e6edf5" stroke="#16202b" stroke-width="2.5"/>
+    <circle cx="225" cy="132" r="26" fill="#e6edf5" stroke="#16202b" stroke-width="2.5"/>
+    <circle class="fine" cx="95" cy="132" r="8" fill="none" stroke="#16202b" stroke-width="2.5" opacity="0.5"/>
+    <circle class="fine" cx="225" cy="132" r="8" fill="none" stroke="#16202b" stroke-width="2.5" opacity="0.5"/>
+    <circle cx="95" cy="84" r="11" fill="none" stroke="#16202b" stroke-width="2.5"/>
+    <circle cx="225" cy="84" r="11" fill="none" stroke="#16202b" stroke-width="2.5"/>
+  </g>
+</svg>

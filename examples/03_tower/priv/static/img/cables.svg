@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Cable">
+  <style>
+    @media (max-width: 220px) {
+      [stroke] { stroke-width: 3.5 }
+    }
+    @media (max-width: 120px) {
+      [stroke] { stroke-width: 7 }
+      .fine { display: none }
+    }
+  </style>
+  <rect width="320" height="240" fill="#eef1f5"/>
+  <g transform="translate(160 120) scale(0.8827) translate(-148 -105.8)">
+    <path d="M74 92c48-34 96 62 148 26" fill="none" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+    <path class="fine" d="M74 100c48-34 96 58 148 24" fill="none" stroke="#16202b" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+    <rect x="44" y="80" width="34" height="24" rx="7" fill="#fff" stroke="#16202b" stroke-width="2.5"/>
+    <rect x="218" y="106" width="34" height="24" rx="7" fill="#fff" stroke="#16202b" stroke-width="2.5"/>
+  </g>
+</svg>

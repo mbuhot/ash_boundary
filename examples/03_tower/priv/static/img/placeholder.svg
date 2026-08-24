@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Product">
+  <style>
+    @media (max-width: 220px) {
+      [stroke] { stroke-width: 3.5 }
+    }
+    @media (max-width: 120px) {
+      [stroke] { stroke-width: 7 }
+      .fine { display: none }
+    }
+  </style>
+  <rect width="320" height="240" fill="#eef1f5"/>
+  <g transform="translate(160 120) scale(1.35) translate(-160 -125)">
+    <rect x="98" y="78" width="124" height="94" rx="8" fill="#fff" stroke="#16202b" stroke-width="2.5"/>
+    <path d="M98 148l32-28 24 20 26-26 42 38" fill="none" stroke="#16202b" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="136" cy="106" r="9" fill="none" stroke="#16202b" stroke-width="2.5"/>
+  </g>
+</svg>

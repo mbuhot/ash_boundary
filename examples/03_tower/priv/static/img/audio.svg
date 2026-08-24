@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Microphone">
+  <style>
+    @media (max-width: 220px) {
+      [stroke] { stroke-width: 3.5 }
+    }
+    @media (max-width: 120px) {
+      [stroke] { stroke-width: 7 }
+      .fine { display: none }
+    }
+  </style>
+  <rect width="320" height="240" fill="#eef1f5"/>
+  <g transform="translate(160 120) scale(0.875) translate(-160 -120)">
+    <rect x="132" y="40" width="56" height="94" rx="28" fill="#fff" stroke="#16202b" stroke-width="2.5"/>
+    <g class="fine" stroke="#16202b" stroke-width="2.5" opacity="0.5">
+      <path d="M140 58h40M140 70h40M140 82h40M140 94h40M140 106h40M140 118h40"/>
+    </g>
+    <path d="M112 112a48 48 0 0 0 96 0" fill="none" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M160 160v26" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M118 200h84" stroke="#16202b" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M160 186c-16 0-30 6-42 14M160 186c16 0 30 6 42 14" fill="none" stroke="#16202b" stroke-width="2.5"/>
+  </g>
+</svg>

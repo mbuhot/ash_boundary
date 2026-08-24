@@ -1,0 +1,753 @@
+/* Deliberately plain. The console is read all day and changes rarely. */
+:root {
+  color-scheme: light;
+  --ink: #1c1f23;
+  --muted: #6b7280;
+  --line: #d6dae0;
+  --surface: #f6f7f9;
+  --accent: #2c5282;
+}
+
+* { box-sizing: border-box; }
+
+body.ops {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body.ops header {
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  gap: 2rem;
+  padding: 0.75rem 0;
+}
+
+body.ops header > a { color: var(--ink); font-weight: 600; text-decoration: none; }
+body.ops nav { display: flex; gap: 1.25rem; }
+body.ops nav a { color: var(--accent); text-decoration: none; }
+body.ops nav a:hover { text-decoration: underline; }
+
+body.ops main { padding: 1.5rem 1.25rem; }
+body.ops h1 { font-size: 1.25rem; margin: 0 0 1rem; }
+body.ops h2 { font-size: 1rem; margin: 2rem 0 0.75rem; }
+
+body.ops table { border-collapse: collapse; width: 100%; }
+body.ops td { border-bottom: 1px solid var(--line); padding: 0.5rem 0.75rem; }
+body.ops td:first-child { padding-left: 0; }
+
+body.ops ul { list-style: none; margin: 0; padding: 0; }
+body.ops li { padding: 0.35rem 0; }
+
+body.ops form { align-items: end; display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+
+body.ops label {
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  gap: 0.2rem;
+}
+
+body.ops input, body.ops select {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+}
+
+body.ops button {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  padding: 0.35rem 0.75rem;
+}
+
+body.ops button:hover { background: var(--surface); }
+
+body.ops button:disabled,
+body.ops button:disabled:hover {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+
+/* Layout ------------------------------------------------------------------ */
+
+body.ops main {
+  margin: 0 auto;
+  max-width: 76rem;
+}
+
+body.ops h1 {
+  margin-bottom: 0.25rem;
+}
+
+body.ops .lede {
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+
+/* Tables ------------------------------------------------------------------ */
+
+body.ops table {
+  table-layout: auto;
+}
+
+body.ops th {
+  border-bottom: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.4rem 0.75rem;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+body.ops th:first-child,
+body.ops td:first-child {
+  padding-left: 0;
+}
+
+body.ops tbody tr:nth-child(even) {
+  background: #fafbfc;
+}
+
+body.ops td {
+  vertical-align: top;
+}
+
+body.ops .reference {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body.ops .uuid {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+}
+
+/* Dashboard cards ---------------------------------------------------------- */
+
+body.ops .cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  margin-top: 1.5rem;
+}
+
+body.ops .card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.25rem;
+}
+
+body.ops .card {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+body.ops .card:hover {
+  border-color: var(--accent);
+}
+
+body.ops .figure {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+body.ops .figure.busy {
+  color: #8f2f1c;
+}
+
+body.ops .figure.calm {
+  color: var(--ink);
+}
+
+body.ops .label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Forms in tables ---------------------------------------------------------- */
+
+body.ops td form {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+body.ops .settled {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+body.ops form.stacked {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 34rem;
+}
+
+body.ops form.stacked label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+body.ops .hint {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+body.ops textarea {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font: inherit;
+  padding: 0.4rem 0.5rem;
+  resize: vertical;
+  width: 100%;
+}
+
+body.ops .commit {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+body.ops .commit:hover {
+  background: #234b74;
+}
+
+body.ops main a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+body.ops main a:hover {
+  text-decoration: underline;
+}
+
+body.ops main a.card:hover {
+  text-decoration: none;
+}
+
+body.ops header > .bar {
+  align-items: baseline;
+  display: flex;
+  gap: 2rem;
+  margin: 0 auto;
+  max-width: 76rem;
+  padding: 0 1.25rem;
+  width: 100%;
+}
+
+body.ops .go {
+  color: var(--accent);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+body.ops nav a {
+  text-transform: capitalize;
+}
+
+body.ops td.low {
+  color: #8f2f1c;
+  font-weight: 600;
+}
+
+body.ops td:has(form),
+body.ops td:has(button) {
+  vertical-align: middle;
+}
+
+body.ops td.price,
+body.ops th.price {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+body.ops td form input[type="number"] {
+  width: 11ch;
+}
+
+body.ops .card .go {
+  margin-top: auto;
+}
+
+body.ops .card {
+  min-height: 8.5rem;
+}
+
+body.ops .toolbar {
+  align-items: end;
+  display: flex;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+body.ops .toolbar .check {
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  gap: 0.2rem;
+}
+
+body.ops tfoot td {
+  border-top: 2px solid var(--line);
+  font-weight: 600;
+  padding-top: 0.6rem;
+}
+
+body.ops label.wide {
+  min-width: 16rem;
+}
+
+body.ops label.wide textarea {
+  width: 100%;
+}
+
+body.ops .banner {
+  border-left: 3px solid;
+  border-radius: 3px;
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+}
+
+body.ops .banner.problem {
+  background: #fdf2f2;
+  border-color: #a4262c;
+  color: #7a1c21;
+}
+
+body.ops .banner.notice {
+  background: #f0f7f2;
+  border-color: #2c7a4b;
+  color: #1e5533;
+}
+
+body.ops .heading {
+  align-items: baseline;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+body.ops .heading h1 {
+  margin-bottom: 0;
+}
+
+body.ops a.button,
+body.ops .actions .button {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  display: inline-block;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.9rem;
+  text-decoration: none;
+}
+
+body.ops a.button.commit {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+body.ops .actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+body.ops .destroy {
+  background: #a4262c;
+  border-color: #a4262c;
+  color: #fff;
+}
+
+body.ops .destroy:hover {
+  background: #7f1d22;
+  border-color: #7f1d22;
+}
+
+body.ops .confirm {
+  background: #fdf2f2;
+  border: 1px solid #e7bdc0;
+  border-radius: 4px;
+  max-width: 34rem;
+  padding: 1rem 1.25rem;
+}
+
+body.ops .confirm p {
+  margin: 0;
+}
+
+body.ops dl.facts {
+  display: grid;
+  gap: 0.25rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  margin: 0 0 2rem;
+  max-width: 48rem;
+}
+
+body.ops dl.facts div {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+}
+
+body.ops dl.facts dt {
+  color: var(--muted);
+}
+
+body.ops dl.facts dd {
+  margin: 0;
+}
+
+body.ops .breadcrumb {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 0.75rem;
+}
+
+body.ops .empty {
+  color: var(--muted);
+}
+
+body.ops .tabs {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 1.5rem;
+}
+
+body.ops .tab {
+  background: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  color: var(--muted);
+  margin-bottom: -1px;
+  padding: 0.5rem 1rem;
+}
+
+body.ops .tab.on {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+body.ops .card .mark {
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+body.ops .card:hover .mark {
+  color: var(--ink);
+}
+
+body.ops .icon {
+  display: block;
+}
+
+body.ops .record {
+  align-items: start;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+}
+
+body.ops .record dl.facts {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}
+
+body.ops .panels {
+  display: grid;
+  gap: 1rem;
+}
+
+body.ops .panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+body.ops .panel h2 {
+  margin: 0 0 0.5rem;
+}
+
+body.ops .panel form {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  margin-top: 0;
+}
+
+body.ops .panel form input,
+body.ops .panel form select {
+  width: 100%;
+}
+
+body.ops .panel .hint {
+  display: block;
+}
+
+body.ops .panel .confirm {
+  max-width: none;
+}
+
+@media (max-width: 60rem) {
+  body.ops .record {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body.ops .field {
+  display: grid;
+  gap: 0.2rem;
+}
+
+body.ops .field .hint {
+  order: 3;
+}
+
+body.ops .panel .field {
+  width: 100%;
+}
+
+body.ops .optional {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.35rem;
+  text-transform: uppercase;
+}
+
+body.ops .flag {
+  border-radius: 3px;
+  font-size: 0.78rem;
+  padding: 0.1rem 0.4rem;
+  white-space: nowrap;
+}
+
+body.ops .flag.low {
+  background: #fdf2f2;
+  color: #a4262c;
+}
+
+body.ops .flag.off {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+body.ops .whoami {
+  align-items: center;
+  display: flex;
+  font-size: 0.85rem;
+  gap: 0.75rem;
+  margin: 0;
+  margin-left: auto;
+}
+
+body.ops .whoami .who {
+  font-weight: 600;
+}
+
+body.ops .whoami .role {
+  color: var(--muted);
+}
+
+body.ops td .role {
+  color: var(--muted);
+  display: block;
+  font-size: 0.8rem;
+}
+
+body.ops dd .line {
+  display: block;
+}
+
+body.ops .scroller {
+  overflow-x: auto;
+}
+
+@media (max-width: 48rem) {
+  body.ops header > .bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  body.ops nav {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  body.ops .whoami {
+    margin-left: 0;
+  }
+
+  body.ops .heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+body.ops form.stacked label.check {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  gap: 0.6rem;
+}
+
+body.ops th .sorter {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 0;
+  text-transform: inherit;
+}
+
+body.ops th .sorter:hover {
+  background: none;
+  color: var(--accent);
+}
+
+body.ops th.price .sorter {
+  width: 100%;
+  text-align: right;
+}
+
+body.ops .caret {
+  color: var(--accent);
+}
+
+body.ops .pages {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+body.ops .confirm.wide {
+  margin: 0;
+  max-width: none;
+}
+
+body.ops td.spanning {
+  padding: 0.75rem 0.5rem;
+}
+
+body.ops .meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+body.ops .money {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+body.ops .tag {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  padding: 0.05rem 0.35rem;
+}
+
+body.ops .review {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  margin: 1.5rem 0;
+  max-width: 42rem;
+  padding: 1.25rem;
+}
+
+body.ops .review p {
+  margin-top: 0;
+}
+
+body.ops .review .actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+body.ops .wrong {
+  color: #a4262c;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+body.ops label > .optional {
+  align-self: center;
+  justify-self: start;
+  margin-left: 0;
+}
+
+body.ops label:has(> .optional) {
+  align-items: baseline;
+  column-gap: 0.5rem;
+  grid-template-columns: max-content max-content 1fr;
+}
+
+body.ops label:has(> .optional) > input,
+body.ops label:has(> .optional) > textarea,
+body.ops label:has(> .optional) > select {
+  grid-column: 1 / -1;
+}
+
+body.ops .flag.on {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--muted);
+}
+
+body.ops h2 .meta {
+  font-weight: 400;
+  margin-left: 0.5rem;
+}
+
+body.ops :focus-visible {
+  outline: 2px solid #101010;
+  outline-offset: 2px;
+}
+
+body.ops .scroller {
+  padding: 2px 0;
+}
