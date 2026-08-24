@@ -90,12 +90,32 @@ jobs:
       run:
         working-directory: examples/${{ matrix.example }}
 
+    # examples/03_tower runs on AshPostgres and needs a real database. A
+    # service container is always started for this job; the two examples that use
+    # Ash.DataLayer.Ets simply never connect to it. GitHub Actions has no way to make
+    # a service conditional on a matrix value, and an idle Postgres container is
+    # cheaper than splitting this job in two.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     strategy:
       fail-fast: false
       matrix:
         example:
           - 01_exported_vs_internal
           - 02_phoenix_liveview
+          - 03_tower
         # Same Elixir/OTP pin as the root `test` job above, for consistency across the
         # whole repo's CI. Each example is its own Mix project, so this is a separate
         # setup-beam install per matrix leg, not a shared toolchain.
@@ -114,8 +134,8 @@ jobs:
 
       # examples/02_phoenix_liveview/mix.exs depends on :lazy_html (only :test), which
       # Phoenix.LiveViewTest uses to parse rendered HTML and which compiles a native
-      # library. Its own README flags the requirement. Every other example is pure
-      # Elixir over Ash.DataLayer.Ets and needs nothing extra here.
+      # library. Its own README flags the requirement. The other two examples need
+      # nothing extra to compile.
       - name: Install C toolchain for :lazy_html (Phoenix example only)
         if: matrix.example == '02_phoenix_liveview'
         run: |
@@ -148,3 +168,46 @@ jobs:
       - name: Test
         run: mix test
         timeout-minutes: 20
+
+      # examples/03_tower serves two Hologram front ends. Hologram's compiler is a no-op
+      # unless HOLOGRAM_START is set, so the gate above never bundles; this step does,
+      # which is what checks the templates reach esbuild. Hologram installs esbuild with
+      # npm on the first build, so this leg is the only one needing Node.js.
+      - name: Set up Node.js (Hologram bundles)
+        if: matrix.example == '03_tower'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build Hologram client bundles
+        if: matrix.example == '03_tower'
+        env:
+          HOLOGRAM_START: "1"
+        run: mix compile --force --warnings-as-errors
+        timeout-minutes: 20
+
+      # The browser suite drives both front ends against a running server and a seeded
+      # database, which `mix test` deliberately does not do: it runs each test inside a
+      # sandboxed transaction with no server at all.
+      - name: Install Playwright
+        if: matrix.example == '03_tower'
+        working-directory: examples/03_tower/e2e
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+
+      - name: Browser tests
+        if: matrix.example == '03_tower'
+        working-directory: examples/03_tower/e2e
+        env:
+          CI: "true"
+        run: npx playwright test
+        timeout-minutes: 20
+
+      - name: Upload Playwright report
+        if: failure() && matrix.example == '03_tower'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: examples/03_tower/e2e/test-results/
+          retention-days: 7

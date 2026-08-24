@@ -80,13 +80,22 @@ This configuration has these effects:
 
 ## Examples
 
-Two examples live in [`examples/`](examples), each its own Mix project:
+Three examples live in [`examples/`](examples), each its own Mix project:
 
 - [`01_exported_vs_internal`](examples/01_exported_vs_internal) has two domains. It covers
   exported and internal resources, and a calculation that reads another domain's data through
   that domain's exported interface instead of a relationship.
 - [`02_phoenix_liveview`](examples/02_phoenix_liveview) is a Phoenix application over two
   domains. Its web layer reaches both through their exported interfaces and cannot call `Ash.*`.
+- [`03_tower`](examples/03_tower) stacks thirteen domains over one PostgreSQL database in named
+  tiers: shared infrastructure, a core of pure-identity anchors, satellites that each attach a
+  fact to an anchor, then derivation, orchestration, and read-projection tiers above them. Every
+  dependency points down, so the graph cannot cycle back on itself, and each tier above the
+  satellites exists because some question needs more than one satellite to answer it. The top
+  tier composes the others' read actions into single SQL statements and serves them over
+  JSON:API, delegating writes back down to the domains that own the data. Two Hologram front
+  ends sit above that, a public storefront that takes no logins and a role-gated operations
+  console, each its own boundary and its own endpoint, and neither able to reference the other.
 
 
 ## Clarity
