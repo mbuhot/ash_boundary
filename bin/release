@@ -65,6 +65,7 @@ mix format
 
 git commit -m "Release ${tag}" mix.exs README.md
 git push origin main
-gh release create "$tag" --target main --title "$tag" --generate-notes
+url="$(gh release create "$tag" --target main --title "$tag" --generate-notes)"
 
 echo "${tag} released; release.yml publishes to Hex"
+echo "edit the release notes at ${url}"
