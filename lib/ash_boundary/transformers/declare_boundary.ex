@@ -1,12 +1,5 @@
 defmodule AshBoundary.Transformers.DeclareBoundary do
-  @moduledoc """
-  Computes the domain's boundary declaration and installs it on the domain
-  module. Runs after `AshBoundary.Transformers.ValidateDomain`.
-
-  Domains are declared `top_level?: true`. Ash domains do not nest inside one
-  another, so a domain is a sibling of every other boundary in the application
-  regardless of the namespace it sits under.
-  """
+  @moduledoc false
 
   use Spark.Dsl.Transformer
 

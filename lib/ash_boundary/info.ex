@@ -1,10 +1,5 @@
 defmodule AshBoundary.Info do
-  @moduledoc """
-  Introspection for domains extended with `AshBoundary`.
-
-  Each function accepts a compiled domain module or the in-progress
-  `t:Spark.Dsl.t/0` map a transformer receives.
-  """
+  @moduledoc false
 
   alias Spark.Dsl.Extension
 

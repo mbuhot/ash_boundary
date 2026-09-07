@@ -1,10 +1,5 @@
 defmodule AshBoundary.Transformers.ValidateDomain do
-  @moduledoc """
-  Rejects, at compile time, domains that `boundary` could not correctly
-  describe: a hand-written `use Boundary` alongside the extension, a resource or
-  an export outside the domain's namespace, and an `exports` entry that names a
-  resource.
-  """
+  @moduledoc false
 
   use Spark.Dsl.Transformer
 

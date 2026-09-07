@@ -23,13 +23,12 @@ and every resource with at least one domain-level `define`.
 
 ## Installation
 
-Add `ash_boundary` and `boundary` to the deps in `mix.exs`:
+Add `ash_boundary` to the deps in `mix.exs`:
 
 ```elixir
 def deps do
   [
-    {:ash_boundary, "~> 0.1.0"},
-    {:boundary, "~> 0.10", runtime: false}
+    {:ash_boundary, "~> 0.1.0"}
   ]
 end
 ```
@@ -76,6 +75,9 @@ This configuration has these effects:
 - `MyApp.Blog.PostStatus`, an `Ash.Type.Enum`, is public.
 - `MyApp.Blog.Comment` is internal. Only modules in the `MyApp.Blog` namespace can reference it.
 - `MyApp.Blog` can depend on the `MyApp.Accounts` boundary only.
+
+Every option of the `boundary` block is listed in the
+[DSL reference](documentation/dsls/DSL-AshBoundary.md).
 
 
 ## Examples
@@ -127,6 +129,9 @@ Docs for latest `main` is published at
 [mbuhot.github.io/ash_boundary](https://mbuhot.github.io/ash_boundary/).
 Docs for versioned releases will be available at
 [hexdocs.pm/ash_boundary](https://hexdocs.pm/ash_boundary).
+
+The [DSL reference](documentation/dsls/DSL-AshBoundary.md) documents every option
+of the `boundary` block.
 
 See also the [`boundary` docs](https://hexdocs.pm/boundary).
 

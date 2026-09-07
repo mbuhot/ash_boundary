@@ -1,6 +1,6 @@
 with {:module, Clarity.Content} <- Code.ensure_loaded(Clarity.Content) do
   defmodule AshBoundary.Clarity.DomainDependencies do
-    @moduledoc "Clarity content provider rendering a domain's `deps` as a navigable graph."
+    @moduledoc false
 
     @behaviour Clarity.Content
 

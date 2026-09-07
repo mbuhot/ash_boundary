@@ -1,8 +1,5 @@
 defmodule AshBoundary.Declaration do
-  @moduledoc """
-  Installs a `boundary` declaration onto a module that is currently being
-  compiled.
-  """
+  @moduledoc false
 
   alias Boundary.Mix.CompilerState
 
