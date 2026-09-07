@@ -54,5 +54,7 @@ config :tower, Tower.Repo,
 if config_env() == :test do
   config :logger, level: :warning
 
-  config :tower, Tower.Repo, pool: Ecto.Adapters.SQL.Sandbox
+  if System.get_env("PHX_SERVER") != "1" do
+    config :tower, Tower.Repo, pool: Ecto.Adapters.SQL.Sandbox
+  end
 end
