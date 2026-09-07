@@ -43,7 +43,7 @@ git fetch origin main --tags
 git rev-parse -q --verify "refs/tags/${tag}" >/dev/null && { echo "${tag} already exists" >&2; exit 1; }
 
 echo "releasing ${current} -> ${version}"
-git log --oneline "$(git describe --tags --abbrev=0 2>/dev/null || git rev-list --max-parents=0 HEAD)"..HEAD
+git --no-pager log --oneline "$(git describe --tags --abbrev=0 2>/dev/null || git rev-list --max-parents=0 HEAD)"..HEAD
 
 if [ -z "$assume_yes" ]; then
   read -r -p "continue? [y/N] " reply
