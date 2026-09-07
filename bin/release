@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+usage() {
+  echo "usage: bin/release (patch | minor | major | X.Y.Z) [--yes]" >&2
+  exit 64
+}
+
+[ $# -ge 1 ] || usage
+
+bump="$1"
+shift
+assume_yes=""
+[ "${1:-}" = "--yes" ] && assume_yes=1
+
+command -v gh >/dev/null || { echo "gh is not installed" >&2; exit 1; }
+
+current="$(perl -ne 'print $1 if /^\s*\@version "([^"]+)"/' mix.exs)"
+[ -n "$current" ] || { echo "no @version found in mix.exs" >&2; exit 1; }
+
+case "$bump" in
+  major|minor|patch)
+    IFS=. read -r major minor patch <<<"${current%%-*}"
+    case "$bump" in
+      major) version="$((major + 1)).0.0" ;;
+      minor) version="${major}.$((minor + 1)).0" ;;
+      patch) version="${major}.${minor}.$((patch + 1))" ;;
+    esac
+    ;;
+  [0-9]*.[0-9]*.[0-9]*) version="$bump" ;;
+  *) usage ;;
+esac
+
+tag="v${version}"
+
+[ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] || { echo "not on main" >&2; exit 1; }
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "working tree is dirty" >&2; exit 1; }
+
+git fetch origin main --tags
+[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "main and origin/main differ" >&2; exit 1; }
+git rev-parse -q --verify "refs/tags/${tag}" >/dev/null && { echo "${tag} already exists" >&2; exit 1; }
+
+echo "releasing ${current} -> ${version}"
+git log --oneline "$(git describe --tags --abbrev=0 2>/dev/null || git rev-list --max-parents=0 HEAD)"..HEAD
+
+if [ -z "$assume_yes" ]; then
+  read -r -p "continue? [y/N] " reply
+  [ "$reply" = "y" ] || exit 1
+fi
+
+perl -pi -e "s/^(\s*\@version )\"[^\"]+\"/\${1}\"${version}\"/" mix.exs
+perl -pi -e "s/\{:ash_boundary, \"~> [^\"]+\"\}/{:ash_boundary, \"~> ${version}\"}/" README.md
+
+MIX_ENV=test mix compile --warnings-as-errors
+MIX_ENV=test mix test
+mix credo --strict
+mix format
+
+git commit -m "Release ${tag}" mix.exs README.md
+git push origin main
+gh release create "$tag" --target main --title "$tag" --generate-notes
+
+echo "${tag} released; release.yml publishes to Hex"

@@ -35,15 +35,15 @@ jobs:
           restore-keys: |
             mix-release-${{ runner.os }}-${{ steps.beam.outputs.elixir-version }}-${{ steps.beam.outputs.otp-version }}-
 
-      - name: Install dependencies
-        run: mix deps.get
-
       - name: Verify tag matches project version
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          version="$(mix run --no-start -e 'IO.puts(Mix.Project.config()[:version])')"
+          version="$(grep -m1 -oE '@version "[^"]+"' mix.exs | cut -d'"' -f2)"
           echo "tag=$tag project=$version"
           test "$tag" = "$version"
+
+      - name: Install dependencies
+        run: mix deps.get
 
       - name: Compile (warnings as errors)
         run: mix compile --warnings-as-errors
