@@ -46,7 +46,7 @@ defmodule AshBoundary.Transformers.ValidateDomain do
 
          `AshBoundary` manages the declaration for you: `deps` come from the `boundary` \
          section, and `exports` are computed from the domain-level `define` calls in \
-         `resources`. Remove the `use Boundary` line.
+         `resources` and the types those resources name. Remove the `use Boundary` line.
 
          If you need something `AshBoundary` does not express, do the opposite instead: \
          drop `AshBoundary` from `extensions` and hand-write the full `use Boundary` \

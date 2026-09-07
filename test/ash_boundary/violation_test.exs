@@ -12,12 +12,14 @@ defmodule AshBoundary.ViolationTest do
     AshBoundary.Test.Blog.Tag,
     AshBoundary.Test.Blog.PostStatus,
     AshBoundary.Test.Blog.DraftStatus,
+    AshBoundary.Test.Blog.Markdown,
     AshBoundary.Test.Reports,
     AshBoundary.Test.Reports.AllowedCaller,
     AshBoundary.Test.Reports.ForbiddenCaller,
     AshBoundary.Test.Reports.ForbiddenCallerDraft,
     AshBoundary.Test.Reports.StatusCaller,
     AshBoundary.Test.Reports.DraftStatusCaller,
+    AshBoundary.Test.Reports.MarkdownCaller,
     AshBoundary.Test.Isolated,
     AshBoundary.Test.Isolated.Caller,
     AshBoundary.Test.Analytics,
@@ -73,7 +75,7 @@ defmodule AshBoundary.ViolationTest do
            ]
   end
 
-  test "an `Ash.Type.Enum` named in `exports` is reachable from another domain" do
+  test "an `Ash.Type.Enum` a public resource names is reachable from another domain" do
     references =
       BoundaryCheck.capture_references(AshBoundary.Test.Reports.StatusCaller, """
       defmodule AshBoundary.Test.Reports.StatusCaller do
@@ -84,6 +86,18 @@ defmodule AshBoundary.ViolationTest do
       """)
 
     assert Enum.uniq(Enum.map(references, & &1.type)) == [:alias_reference, :call]
+    assert BoundaryCheck.reference_errors(@world, references) == []
+  end
+
+  test "a module named in `exports` is reachable from another domain" do
+    references =
+      BoundaryCheck.capture_references(AshBoundary.Test.Reports.MarkdownCaller, """
+      defmodule AshBoundary.Test.Reports.MarkdownCaller do
+        def render(text), do: AshBoundary.Test.Blog.Markdown.to_html(text)
+      end
+      """)
+
+    assert references != []
     assert BoundaryCheck.reference_errors(@world, references) == []
   end
 
@@ -257,6 +271,7 @@ defmodule AshBoundary.ViolationTest do
       AshBoundary.Test.Reports.ForbiddenCallerDraft,
       AshBoundary.Test.Reports.StatusCaller,
       AshBoundary.Test.Reports.DraftStatusCaller,
+      AshBoundary.Test.Reports.MarkdownCaller,
       AshBoundary.Test.Isolated.Caller,
       AshBoundary.Test.Dashboard.AllowedCaller,
       AshBoundary.Test.Relations.AliasCaller,

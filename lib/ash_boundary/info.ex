@@ -1,6 +1,7 @@
 defmodule AshBoundary.Info do
   @moduledoc false
 
+  alias Ash.Resource.Info, as: ResourceInfo
   alias Spark.Dsl.Extension
 
   @typedoc "A `deps` entry, in one of the two forms the DSL accepts."
@@ -82,7 +83,8 @@ defmodule AshBoundary.Info do
 
   @doc """
   The modules this domain exports: the domain module, each resource with at
-  least one domain-level `define`, and the modules named by `declared_exports/1`.
+  least one domain-level `define`, the types those resources name, and the
+  modules named by `declared_exports/1`.
 
   The domain module leads the list. `boundary` exports a boundary's root module
   implicitly, so `AshBoundary.Declaration` drops it when it installs the
@@ -96,7 +98,9 @@ defmodule AshBoundary.Info do
       |> Enum.filter(&(&1.definitions != []))
       |> Enum.map(& &1.resource)
 
-    Enum.uniq([module(domain) | defined] ++ declared_exports(domain))
+    Enum.uniq(
+      [module(domain) | defined] ++ type_exports(domain, defined) ++ declared_exports(domain)
+    )
   end
 
   @doc """
@@ -107,4 +111,37 @@ defmodule AshBoundary.Info do
   def module(domain), do: Extension.get_persisted(domain, :module)
 
   defp resource_references(domain), do: Extension.get_entities(domain, [:resources])
+
+  defp type_exports(domain, exported) do
+    prefix = Module.split(module(domain))
+    resources = MapSet.new(resources(domain))
+
+    exported
+    |> Enum.flat_map(&named_types/1)
+    |> Enum.map(&type_module/1)
+    |> Enum.filter(&nested?(&1, prefix))
+    |> Enum.reject(&MapSet.member?(resources, &1))
+  end
+
+  defp named_types(resource) do
+    attributes = Enum.map(ResourceInfo.attributes(resource), & &1.type)
+    calculations = Enum.map(ResourceInfo.calculations(resource), & &1.type)
+
+    action_types =
+      Enum.flat_map(ResourceInfo.actions(resource), fn action ->
+        [Map.get(action, :returns) | Enum.map(Map.get(action, :arguments, []), & &1.type)]
+      end)
+
+    attributes ++ calculations ++ action_types
+  end
+
+  defp type_module({:array, type}), do: type_module(type)
+  defp type_module(type) when is_atom(type), do: type
+  defp type_module(_type), do: nil
+
+  defp nested?(nil, _prefix), do: false
+
+  defp nested?(type, prefix) do
+    match?("Elixir." <> _, Atom.to_string(type)) and List.starts_with?(Module.split(type), prefix)
+  end
 end

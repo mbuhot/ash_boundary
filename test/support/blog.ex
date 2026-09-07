@@ -8,6 +8,13 @@ defmodule AshBoundary.Test.Blog.DraftStatus do
   use Ash.Type.Enum, values: [:started, :abandoned]
 end
 
+defmodule AshBoundary.Test.Blog.Markdown do
+  @moduledoc false
+
+  @spec to_html(String.t()) :: String.t()
+  def to_html(text), do: "<p>" <> text <> "</p>"
+end
+
 defmodule AshBoundary.Test.Blog.Post do
   @moduledoc false
   use Ash.Resource, domain: AshBoundary.Test.Blog
@@ -85,15 +92,18 @@ defmodule AshBoundary.Test.Blog do
   resource-level `code_interface` (making it independently callable as
   `Blog.Tag.list_tags/0`) — proving the two are not mutually exclusive.
 
-  `PostStatus` is an `Ash.Type.Enum` naming `Post`'s attribute type, and is listed in
-  `exports` so outside code may name it. `DraftStatus` is the same kind of module on
-  the internal `Draft`, and is left out of `exports`.
+  `PostStatus` is an `Ash.Type.Enum` naming `Post`'s attribute type, and is exported
+  because `Post` is. `DraftStatus` is the same kind of module on the internal `Draft`,
+  and stays internal with it.
+
+  `Markdown` is a plain module no resource names, listed in `exports` so outside code
+  may call it.
   """
 
   use Ash.Domain, extensions: [AshBoundary], validate_config_inclusion?: false
 
   boundary do
-    exports([AshBoundary.Test.Blog.PostStatus])
+    exports([AshBoundary.Test.Blog.Markdown])
   end
 
   resources do

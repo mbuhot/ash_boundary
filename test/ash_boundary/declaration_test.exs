@@ -18,7 +18,7 @@ defmodule AshBoundary.DeclarationTest do
 
       assert String.ends_with?(file, "test/support/blog.ex")
       # Stored relative to the boundary root, which is what `boundary` expects.
-      assert Keyword.fetch!(opts, :exports) == [Post, Tag, PostStatus]
+      assert Keyword.fetch!(opts, :exports) == [Post, Tag, PostStatus, Markdown]
     end
 
     test "leaves `check` unset, so `boundary`'s own default stands" do

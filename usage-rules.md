@@ -43,6 +43,8 @@ end
 
 - The domain module.
 - Every resource with at least one domain-level `define` in the `resources` block.
+- Every type such a resource names in an attribute, a calculation or an action
+  argument, when that type sits under the domain's namespace.
 - Every module named in `exports` in the `boundary` block.
 
 A resource whose only code interface is on the resource module itself
@@ -53,12 +55,13 @@ Exports are module-level, not function-level. A `define` publishes every public
 function on that resource module. There is no way to export one action and
 withhold another on the same module.
 
-`exports` covers public modules that are not resources, such as an
-`Ash.Type.Enum` named in an exported resource's attribute types:
+An `Ash.Type.Enum` or embedded resource named by a public resource is exported
+already. `exports` covers the modules left over: a plain module a caller needs,
+or a type reached through a constraint rather than named directly.
 
 ```elixir
 boundary do
-  exports [MyApp.Blog.PostStatus]
+  exports [MyApp.Blog.Markdown]
 end
 ```
 

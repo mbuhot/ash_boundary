@@ -4,6 +4,7 @@ defmodule AshBoundary.ExtensionTest do
   alias AshBoundary.Declaration
   alias AshBoundary.Info
   alias AshBoundary.Test.Blog
+  alias AshBoundary.Test.Catalog
   alias AshBoundary.Test.Compile
 
   doctest AshBoundary.Info
@@ -69,7 +70,7 @@ defmodule AshBoundary.ExtensionTest do
     end
 
     test "the exports are the domain, its publicly-defined resources, and its declared exports" do
-      assert Info.exports(Blog) == [Blog, Blog.Post, Blog.Tag, Blog.PostStatus]
+      assert Info.exports(Blog) == [Blog, Blog.Post, Blog.Tag, Blog.PostStatus, Blog.Markdown]
     end
 
     test "the boundary root is not listed, because `boundary` exports it implicitly" do
@@ -77,9 +78,52 @@ defmodule AshBoundary.ExtensionTest do
     end
   end
 
+  describe "types an exported resource names" do
+    test "an attribute's type is exported" do
+      assert Catalog.Currency in Boundary.Definition.get(Catalog, nil).exports
+    end
+
+    test "an array attribute's item type is exported" do
+      assert Catalog.Size in Boundary.Definition.get(Catalog, nil).exports
+    end
+
+    test "a calculation's type is exported" do
+      assert Catalog.Rating in Boundary.Definition.get(Catalog, nil).exports
+    end
+
+    test "an action argument's type is exported" do
+      assert Catalog.Channel in Boundary.Definition.get(Catalog, nil).exports
+    end
+
+    test "a type only an internal resource names stays internal" do
+      assert Catalog.Grade.values() == [:a, :b]
+      refute Catalog.Grade in Boundary.Definition.get(Catalog, nil).exports
+    end
+
+    test "a type outside the domain's namespace is left to the boundary that owns it" do
+      assert AshBoundary.Test.Shared.Weight in Enum.map(
+               Ash.Resource.Info.attributes(Catalog.Product),
+               & &1.type
+             )
+
+      refute AshBoundary.Test.Shared.Weight in Boundary.Definition.get(Catalog, nil).exports
+    end
+
+    test "the exports are the domain, its exported resource, and that resource's types" do
+      assert Info.exports(Catalog) == [
+               Catalog,
+               Catalog.Product,
+               Catalog.Currency,
+               Catalog.Size,
+               Catalog.Rating,
+               Catalog.Channel
+             ]
+    end
+  end
+
   describe "declared exports" do
     test "a module named in `exports` is exported" do
-      assert Blog.PostStatus in Boundary.Definition.get(Blog, nil).exports
+      assert Blog.Markdown in Boundary.Definition.get(Blog, nil).exports
     end
 
     test "a module of the same kind left out of `exports` stays internal" do
@@ -88,7 +132,7 @@ defmodule AshBoundary.ExtensionTest do
     end
 
     test "`exports` is readable back off the domain" do
-      assert Info.declared_exports(Blog) == [Blog.PostStatus]
+      assert Info.declared_exports(Blog) == [Blog.Markdown]
       assert Info.declared_exports(AshBoundary.Test.Reports) == []
     end
 

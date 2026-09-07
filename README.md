@@ -15,6 +15,8 @@ and every resource with at least one domain-level `define`.
 
 - The domain module is public.
 - Each resource that exposes a code interface in the domain is public.
+- Each type a public resource names, in an attribute, a calculation or an action argument,
+  is public when it sits under the domain's namespace.
 - Each module named in the `boundary` block's `exports` is public.
 - All other modules in the domain's namespace are internal.
 - Referencing another domain requires an explicit `boundary` dep, subject to whatever `check`
@@ -72,7 +74,8 @@ end
 This configuration has these effects:
 
 - `MyApp.Blog.Post` is public. All modules can reference it.
-- `MyApp.Blog.PostStatus`, an `Ash.Type.Enum`, is public.
+- `MyApp.Blog.PostStatus`, an `Ash.Type.Enum`, is public. A type a public resource names in an
+  attribute, a calculation or an action argument is public without being listed.
 - `MyApp.Blog.Comment` is internal. Only modules in the `MyApp.Blog` namespace can reference it.
 - `MyApp.Blog` can depend on the `MyApp.Accounts` boundary only.
 
