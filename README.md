@@ -28,7 +28,7 @@ Add `ash_boundary` to the deps in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:ash_boundary, "~> 0.1.0"}
+    {:ash_boundary, "~> 0.1.1"}
   ]
 end
 ```
