@@ -24,8 +24,8 @@ Start at `lib/tower/core.ex` and work outwards:
   and its `deps` say how far. Some of `Api`'s actions are also served as JSON:API.
 - `TowerShop` and `TowerOps` are the front ends. Neither may reference the other.
 - A type an exported resource names travels with it: `Shipping.Progress` is public because
-  `Shipment` is, so `Api` and `Reporting` may name it. `Core.Actor` and `Core.Role` are not
-  resources, so `Core` lists them in `exports`.
+  `Shipment` is, so `Api` and `Reporting` may name it. `Core.Role` types a field on
+  `Core.Actor` rather than a resource attribute, so it stays internal to `Core`.
 
 `AshBoundary` puts the `boundary do ... end` block on the domain module, so a domain declares
 its dependencies where its resources are. `mix.exs` sets
