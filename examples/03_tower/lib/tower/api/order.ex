@@ -104,8 +104,7 @@ defmodule Tower.Api.Order do
       public?: true,
       description: "The latest a standard delivery is promised."
 
-    attribute :shipment_status, :atom,
-      constraints: [one_of: [:pending, :shipped, :delivered]],
+    attribute :shipment_status, Tower.Shipping.Progress,
       public?: true,
       description: "How far along its latest shipment is."
 
@@ -119,8 +118,7 @@ defmodule Tower.Api.Order do
       public?: true,
       description: "When it arrived."
 
-    attribute :refund_status, :atom,
-      constraints: [one_of: [:pending, :approved, :declined]],
+    attribute :refund_status, Tower.Payments.RefundStatus,
       public?: true,
       description: "Where the latest refund request has got to, and nil when none was asked for."
 

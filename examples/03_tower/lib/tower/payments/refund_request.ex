@@ -27,11 +27,10 @@ defmodule Tower.Payments.RefundRequest do
       public?: true,
       description: "Why the customer wants their money back."
 
-    attribute :status, :atom,
+    attribute :status, Tower.Payments.RefundStatus,
       allow_nil?: false,
       default: :pending,
       public?: true,
-      constraints: [one_of: [:pending, :approved, :declined]],
       description: "Where the request has got to."
 
     attribute :resolution, :string,
@@ -107,9 +106,8 @@ defmodule Tower.Payments.RefundRequest do
 
       argument :request_id, :uuid, allow_nil?: false, description: "Which request to settle."
 
-      argument :outcome, :atom,
+      argument :outcome, Tower.Payments.RefundOutcome,
         allow_nil?: false,
-        constraints: [one_of: [:approved, :declined]],
         description: "Whether the customer gets their money back."
 
       argument :resolution, :string, description: "What to tell the customer."

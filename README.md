@@ -92,7 +92,7 @@ Three examples live in [`examples/`](examples), each its own Mix project:
   that domain's exported interface instead of a relationship.
 - [`02_phoenix_liveview`](examples/02_phoenix_liveview) is a Phoenix application over two
   domains. Its web layer reaches both through their exported interfaces and cannot call `Ash.*`.
-- [`03_tower`](examples/03_tower) stacks thirteen domains over one PostgreSQL database in tiers,
+- [`03_tower`](examples/03_tower) stacks fifteen domains over one PostgreSQL database in tiers,
   from shared infrastructure up to a JSON:API layer that composes the tiers below it. Two
   Hologram front ends sit above that, a public storefront and a role-gated operations console,
   each its own boundary.

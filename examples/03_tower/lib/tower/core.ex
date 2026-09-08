@@ -16,7 +16,7 @@ defmodule Tower.Core do
 
   boundary do
     deps [Tower.Repo]
-    exports [Tower.Core.Actor]
+    exports [Tower.Core.Actor, Tower.Core.Role]
   end
 
   resources do

@@ -19,8 +19,7 @@ defmodule Tower.Payments.Charge do
       public?: true,
       description: "How much was taken."
 
-    attribute :status, :atom,
-      constraints: [one_of: [:captured, :failed]],
+    attribute :status, Tower.Payments.ChargeStatus,
       default: :captured,
       public?: true,
       description: "Whether the money actually moved."

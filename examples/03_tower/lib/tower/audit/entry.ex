@@ -21,10 +21,9 @@ defmodule Tower.Audit.Entry do
       public?: true,
       description: "Which record it happened to."
 
-    attribute :kind, :atom,
+    attribute :kind, Tower.Audit.Kind,
       allow_nil?: false,
       public?: true,
-      constraints: [one_of: [:product, :order, :promotion]],
       description: "What sort of record it happened to."
 
     attribute :subject, :string,

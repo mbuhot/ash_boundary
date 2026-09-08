@@ -134,9 +134,8 @@ defmodule Tower.Catalog.ProductDetails do
 
       argument :search, :string, description: "Words to match against what the entry says."
 
-      argument :showing, :atom,
+      argument :showing, Tower.Catalog.Showing,
         default: :all,
-        constraints: [one_of: [:listed, :delisted, :all]],
         description: "Whether to leave out what is off the storefront, or what is on it."
 
       pagination offset?: true, countable: true, required?: false

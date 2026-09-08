@@ -91,8 +91,7 @@ defmodule Tower.Reporting.OrderLineExport do
       public?: true,
       description: "Everything refunded against the whole order."
 
-    attribute :shipment_status, :atom,
-      constraints: [one_of: [:pending, :shipped, :delivered]],
+    attribute :shipment_status, Tower.Shipping.Progress,
       public?: true,
       description: "How far along the order's latest shipment is."
 

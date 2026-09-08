@@ -26,8 +26,7 @@ defmodule Tower.Shipping.Shipment do
       public?: true,
       description: "The carrier's reference for it."
 
-    attribute :status, :atom,
-      constraints: [one_of: [:pending, :shipped, :delivered]],
+    attribute :status, Tower.Shipping.Progress,
       default: :pending,
       public?: true,
       description: "How far along it is."

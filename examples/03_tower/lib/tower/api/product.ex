@@ -159,9 +159,8 @@ defmodule Tower.Api.Product do
       argument :search, :string, description: "Words to match against name, brand or category."
       argument :category, :string, description: "Narrows to one category."
 
-      argument :order, :atom,
+      argument :order, Tower.Api.ProductOrder,
         default: :featured,
-        constraints: [one_of: [:featured, :price_low, :price_high, :rated]],
         description: "Which order to put them in. Featured leads with what is discounted."
 
       filter expr(is_nil(^arg(:category)) or category == ^arg(:category))
